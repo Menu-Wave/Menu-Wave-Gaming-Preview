@@ -1,28 +1,15 @@
 # Word Kitchen validation
 
-100 unique trays checked for target spelling and letter multiplicity. Targets combine food and familiar English words. Akara, suya and jollof are included. The saved-game schema resets old puzzles while keeping their table points.
+All 100 recipes use distinct letter multisets. Every required word passed length and letter-multiplicity checks. The target list combines food and familiar English words, with shorter regional recipes for akara, suya and jollof. The bonus list is curated, so some valid English words may be outside its coverage.
 
-| Level | Tray | Target count | Deviation from content band |
+## Content-band deviations
+
+| Level | Tray | Target count | Deviation |
 | --- | --- | ---: | --- |
-| 24 | COOKIE | 5 | Target count |
 | 25 | AKARA | 2 | Target count |
-| 32 | GARDEN | 11 | Target count |
-| 33 | GRATED | 11 | Target count |
-| 36 | WAFFLE | 5 | Target count |
-| 43 | TOMATO | 3 | Target count |
-| 44 | STEAMY | 11 | Target count |
-| 46 | CHIVES | 6 | Target count |
-| 50 | RAISIN | 5 | Target count |
-| 53 | CATERED | 13 | Target count |
-| 58 | ROASTED | 13 | Target count |
-| 61 | SALTIER | 13 | Target count |
-| 64 | POPCORN | 6 | Target count |
-| 65 | PRETZEL | 6 | Target count |
 | 73 | VANILLA | 7 | Target count |
-| 74 | OATMEAL | 13 | Target count |
 | 76 | BISCUIT | 9 | Target count |
-| 79 | LOBSTER | 15 | Target count |
-| 81 | CUPCAKE | 7 | Target count |
 | 89 | SUYA | 2 | Tray length, Target count, Short target |
-| 90 | TEAPOTS | 15 | Target count |
 | 99 | JOLLOF | 2 | Tray length, Target count |
+
+95 recipes meet the full target band. Deviations use familiar words over adding obscure entries.

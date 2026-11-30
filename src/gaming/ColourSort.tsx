@@ -8,7 +8,8 @@ export default function ColourSort(props: GameProps) {
   const [initial]=useState(()=>newSort());
   const state=props.value??initial;
   const [source,setSource]=useState(-1);
-  const [pouring,setPouring]=useState(false);
+  const [transfer,setTransfer]=useState<{to:number;start:number}|null>(null);
+  const pouring=Boolean(transfer);
   const [choose,setChoose]=useState(false);
   const [chapter,setChapter]=useState(0);
   const restart=(level=state.level)=>{setSource(-1);setChoose(false);props.save(newSort(level,state.cleared));};
@@ -26,10 +27,10 @@ export default function ColourSort(props: GameProps) {
     setSource(-1);
     playTone(props.sound,complete);
     if(from&&!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setPouring(true);
+      setTransfer({to:index,start:state.bottles[index].length});
       const x=element.offsetLeft-from.offsetLeft;
       const y=element.offsetTop-from.offsetTop;
-      from.animate([{transform:"none"},{transform:`translate(${x*.65}px,${y-38}px) rotate(${x<0?-55:55}deg)`},{transform:"none"}],{duration:320,easing:"ease-in-out"}).finished.catch(()=>{}).finally(()=>setPouring(false));
+      from.animate([{transform:"none"},{transform:`translate(${x*.65}px,${y-38}px) rotate(${x<0?-55:55}deg)`},{transform:"none"}],{duration:320,easing:"ease-in-out"}).finished.catch(()=>{}).finally(()=>setTransfer(null));
       element.animate([{translate:"0 2px"},{translate:"0 0"}],{duration:240});
     }
   }
@@ -43,7 +44,7 @@ export default function ColourSort(props: GameProps) {
         {state.bottles.map((bottle:number[],i:number)=><button key={i} className="bottle"
           aria-pressed={source===i} aria-label={`Bottle ${i+1}: ${bottle.map(colour=>colourNames[colour]).join(", ")||"empty"}`}
           onClick={event=>tap(i,event.currentTarget)}>
-          <span className="bottle-neck" /><span className="bottle-glass">{bottle.map((colour,index)=><span key={index} className={`liquid liquid-${colour}`}>{["●","◆","▲","■","✦","⬟","✚","◈"][colour]}</span>)}</span>
+          <span className="bottle-neck" /><span className="bottle-glass">{bottle.map((colour,index)=><span key={index} className={`liquid liquid-${colour}${transfer?.to===i&&index>=transfer.start?" receiving-liquid":""}`}>{["●","◆","▲","■","✦","⬟","✚","◈"][colour]}</span>)}</span>
         </button>)}
       </div>
       {state.complete?<GameResult title={state.level===99?"Collection complete!":"Colours sorted!"}

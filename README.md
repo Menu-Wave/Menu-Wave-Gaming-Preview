@@ -1,12 +1,19 @@
 # Menu-Wave Gaming Preview
 
-A synthetic table arcade. The hub shows the six-game collection and seven demo leaderboards. Word Kitchen is playable, with 100 levels across six difficulty bands. The other five games are shown as coming soon.
+A synthetic table arcade with six playable games and seven table leaderboards.
 
-Swipe through letters or tap them in order and check the word. The puzzle slots show the required word lengths. Bonus words can replenish hints. Each hint reveals one letter and reduces the provisional table award for that recipe.
+| Game | What to play |
+| --- | --- |
+| Word Kitchen | Swipe through letters to solve 100 recipes across six difficulty bands. Bonus words can replenish hints. |
+| Block Fill | Drag pieces onto an 8×8 board and clear complete rows and columns. |
+| Colour Sort | Sort 100 bottle puzzles. Tap to pour, undo, or add one bottle. |
+| 2048 | Swipe numbered tiles to merge them. Play continues after reaching 2048. |
+| Fruit Match | Swap illustrated fruits in 50 move-limited levels. |
+| Four in a Row | Drop discs against one of three computer opponents or play locally with a friend. |
 
-Scores and unfinished recipes are stored in the browser tab for the simulated visit. **New visit** resets personal progress and scoring eligibility while the demo table keeps its points for that tab. Competitive awards are limited to 100 points per recipe, ten awards per game in a visit, and at least 20 seconds between awards. Native kitchen score is tracked separately.
+Scores and unfinished games are stored in the browser tab. **New visit** resets personal progress and scoring eligibility while the demo table keeps its points for that tab. Competitive awards are limited to 100 per round, ten rounds per game in a visit, and at least 20 seconds between awards for the same game. Two-player Four in a Row matches are ineligible. Each game's native score is separate from the provisional table score.
 
-The thumbnail art is original AI-generated artwork. The brand mark is derived from Menu-Wave’s supplied logo.
+The thumbnail art is original AI-generated artwork. The brand mark is derived from Menu-Wave’s supplied logo. Fruit Match uses an original illustrated SVG sprite.
 
 ## Local build
 
@@ -29,8 +36,6 @@ Create a new Vercel project from this repository and use these settings.
 
 The root `vercel.json` sets the build, install, and output options and blocks outbound browser connections. In the new project's **Settings → Deployment Protection**, enable **Vercel Authentication** and verify that the URL prompts for sign-in in a private window before sharing it.
 
-## Mobile verification
+## Verification
 
-Chromium touch tests at 320, 360, 390, and 430 CSS pixels covered continuous swipe traces, puzzle animations, hints, shuffling, tap entry, pause and resume, restart, visit reset, persistence through reload, and the seven-letter finale. The tests checked horizontal fit, scroll position during gestures, and network requests under the Vercel content security policy.
-
-[Hub screenshot](docs/screenshots/hub-390.jpg) · [320px](docs/screenshots/word-swipe-320.jpg) · [360px](docs/screenshots/word-swipe-360.jpg) · [390px](docs/screenshots/word-swipe-390.jpg) · [430px](docs/screenshots/word-swipe-430.jpg)
+See [test results and mobile screenshots](docs/mobile-verification.md) and the [Word Kitchen puzzle report](docs/word-kitchen-validation.md).

@@ -57,7 +57,7 @@ export function newFruit(level=0,cleared={}) {
 export function fruitTurn(state,a,b) {
   if(state.result||!adjacent(a,b))return null;
   const board=swapped(state.board,a,b);
-  const frames=[{board:[...board],type:"swap"}];
+  const frames=[{board:[...board],type:"swap",previous:{[a]:b,[b]:a}}];
   let runs=fruitRuns(board);
   const rainbow=[a,b].filter(i=>power(board[i])===3);
   const combo=Boolean(power(board[a])&&power(board[b]));
@@ -94,15 +94,23 @@ export function fruitTurn(state,a,b) {
       board[i]=specials.get(i)??null;
     }
     score+=clear.size*10*(cascade+1);
+    const previous={};
     for(let col=0;col<7;col++){
       const stacked=[];
-      for(let i=42+col;i>=0;i-=7)if(board[i]!=null)stacked.push(board[i]);
+      for(let i=42+col;i>=0;i-=7)if(board[i]!=null)stacked.push({tile:board[i],from:i});
       for(let i=42+col;i>=0;i-=7){
-        if(stacked.length)board[i]=stacked.shift();
-        else {seed=nextSeed(seed);board[i]=Math.floor(seed/2**32*6);}
+        if(stacked.length){
+          const {tile,from}=stacked.shift();
+          board[i]=tile;
+          if(from!==i)previous[i]=from;
+        } else {
+          seed=nextSeed(seed);
+          board[i]=Math.floor(seed/2**32*6);
+          previous[i]=i-7;
+        }
       }
     }
-    frames.push({board:[...board],type:"fall"});
+    frames.push({board:[...board],type:"fall",previous});
     runs=fruitRuns(board);
   }
   if(runs.length||!fruitSwaps(board).length){

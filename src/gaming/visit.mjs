@@ -60,7 +60,10 @@ export function startNewVisit(visit) {
 export function saveGame(visit, id, value, award, now = Date.now()) {
   const next = { ...visit, games: { ...visit.games, [id]: value } };
   const gate = visit.awards?.[id] ?? { rounds: 0, last: null };
-  const points = Math.max(0, Math.min(100, Math.floor(award || 0)));
+  const previous = visit.games?.[id];
+  const ended = previous?.over || previous?.complete || previous?.result ||
+    previous?.win?.length || previous?.draw;
+  const points = ended ? 0 : Math.max(0, Math.min(100, Math.floor(award || 0)));
   if (!points || gate.rounds >= 10 || (gate.last !== null && now - gate.last < 20_000)) return next;
   return {
     ...next,

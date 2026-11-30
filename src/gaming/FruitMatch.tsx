@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { GameFrame, GameResult } from "./GameFrame";
 import type { GameProps } from "./GameFrame";
 import { fruitGoals, fruitNames, fruitTurn, newFruit } from "./fruit.mjs";
@@ -8,7 +9,7 @@ export default function FruitMatch(props: GameProps) {
   const [initial]=useState(()=>newFruit());
   const state=props.value??initial;
   const [selected,setSelected]=useState(-1);
-  const [visual,setVisual]=useState<{board:number[];type:string;clear?:number[]}|null>(null);
+  const [visual,setVisual]=useState<{board:number[];type:string;clear?:number[];previous?:Record<number,number>}|null>(null);
   const [message,setMessage]=useState("");
   const timer=useRef<number>(0);
   const busy=useRef(false);
@@ -31,8 +32,12 @@ export default function FruitMatch(props: GameProps) {
         const attempt=[...state.board];
         [attempt[a],attempt[b]]=[attempt[b],attempt[a]];
         busy.current=true;
-        setVisual({board:attempt,type:"invalid"});
-        timer.current=window.setTimeout(cancel,155);
+        const previous={[a]:b,[b]:a};
+        setVisual({board:attempt,type:"swap",previous});
+        timer.current=window.setTimeout(()=>{
+          setVisual({board:state.board,type:"return",previous});
+          timer.current=window.setTimeout(cancel,130);
+        },130);
       }
       return;
     }
@@ -47,7 +52,7 @@ export default function FruitMatch(props: GameProps) {
       const frame=result.frames[cursor++];
       if(!frame){cancel();return;}
       setVisual(frame);
-      timer.current=window.setTimeout(advance,frame.type==="swap"?105:165);
+      timer.current=window.setTimeout(advance,frame.type==="swap"?130:165);
     }
     advance();
   }
@@ -61,7 +66,13 @@ export default function FruitMatch(props: GameProps) {
       </span>)}
     </div>
     <div className={`fruit-board gesture-board ${visual?`fruit-${visual.type}`:""}`} aria-label="Fruit board">
-      {board.map((tile:number,index:number)=><button type="button" key={index} className={`fruit-slot${selected===index?" fruit-selected":""}${visual?.clear?.includes(index)?" fruit-clearing":""}`}
+      {board.map((tile:number,index:number)=>{
+        const from=visual?.previous?.[index];
+        const motion=from===undefined?undefined:{
+          "--fruit-x":`${(from%7-index%7)*112}%`,
+          "--fruit-y":`${Math.max(-2,Math.floor(from/7)-Math.floor(index/7))*112}%`,
+        } as CSSProperties;
+        return <button type="button" key={index} className={`fruit-slot${selected===index?" fruit-selected":""}${visual?.clear?.includes(index)?" fruit-clearing":""}`}
         aria-label={`${fruitNames[tile%10]}${tile>=30?", colour power":tile>=10?", line power":""} at ${1+Math.floor(index/7)}, ${1+index%7}`}
         onPointerDown={event=>{if(!event.isPrimary||busy.current||state.result)return;origin.current={x:event.clientX,y:event.clientY,index};event.currentTarget.setPointerCapture(event.pointerId);}}
         onPointerCancel={()=>{origin.current=null;}}
@@ -78,8 +89,9 @@ export default function FruitMatch(props: GameProps) {
           else if(selected>=0&&Math.abs(selected%7-index%7)+Math.abs(Math.floor(selected/7)-Math.floor(index/7))===1)swap(selected,index);
           else setSelected(index);
         }}>
-        <i className={`fruit-icon fruit-${tile%10}`}/>{tile>=10&&<b className="fruit-power">{tile>=30?"✦":tile>=20?"↕":"↔"}</b>}
-      </button>)}
+        <i key={visual?.type??"still"} style={motion} className={`fruit-icon fruit-${tile%10}${motion?" fruit-moving":""}`}/>{tile>=10&&<b className="fruit-power">{tile>=30?"✦":tile>=20?"↕":"↔"}</b>}
+      </button>;
+      })}
     </div>
     {state.result&&!visual?<GameResult
       title={state.result==="loss"?"Out of moves":state.level===49?"Orchard complete!":"Level complete!"}

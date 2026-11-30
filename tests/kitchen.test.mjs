@@ -3,9 +3,10 @@ import test from "node:test";
 import { bonusWords, canSpell, levels } from "../src/gaming/levels.mjs";
 import { finishRound, newVisit } from "../src/gaming/visit.mjs";
 
-test("100 unique food anchors progress through six difficulty bands", () => {
+test("100 unique recipes progress through six difficulty bands", () => {
   assert.equal(levels.length, 100);
   assert.equal(new Set(levels.map((level) => level.letters)).size, 100);
+  assert.equal(new Set(levels.map(({letters}) => [...letters].sort().join(""))).size, 100);
   for (const [index, { letters, targets }] of levels.entries()) {
     assert.match(letters, /^[A-Z]+$/);
     assert(letters.length >= 4 && letters.length <= 7);

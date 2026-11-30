@@ -15,3 +15,11 @@ test("detects horizontal and both diagonals; better AI takes wins",()=>{
  const board=Array(42).fill(0);board.fill(2,35,38);
  for(const mode of ["medium","hard"])assert.equal(chooseColumn(board,mode),3);
 });
+test("a full board without a winning line ends in a draw",()=>{
+ const board=[..."112211222112211122112221122111221122211221"].map(Number);
+ board[0]=0;
+ const next=dropDisc({...newFour("local"),board},0);
+ assert.equal(next.draw,true);
+ assert.deepEqual(next.win,[]);
+ assert.equal(dropDisc(next,0),next);
+});

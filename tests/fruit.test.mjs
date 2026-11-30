@@ -30,3 +30,14 @@ test("non-adjacent and invalid swaps spend no moves",()=>{
  assert.equal(fruitTurn(state,bad,bad+1),null);
  assert.equal(fruitTurn(state,...legal[0]).state.moves,state.moves-1);
 });
+test("four and five in a row create line and colour power-ups",()=>{
+ const state=newFruit();
+ assert(fruitTurn(state,10,11).state.board.some(tile=>tile>=10&&tile<30));
+ assert(fruitTurn(state,33,34).state.board.some(tile=>tile>=30));
+});
+test("valid final move ends a level that falls short of its objective",()=>{
+ const state={...newFruit(49),moves:1};
+ const result=fruitTurn(state,...fruitSwaps(state.board)[0]).state;
+ assert.equal(result.moves,0);
+ assert.equal(result.result,"loss");
+});

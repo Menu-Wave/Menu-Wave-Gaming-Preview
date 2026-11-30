@@ -74,3 +74,11 @@
 @keyframes fruit-fall {from{translate:0 -38%;opacity:.55}to{translate:0 0;opacity:1}}
 @keyframes fruit-nudge {35%{translate:3px 0}70%{translate:-3px 0}}
 @media (prefers-reduced-motion:reduce) {.fruit-clearing .fruit-icon,.fruit-fall .fruit-icon,.fruit-invalid {animation:none}}
+
+.fruit-fall .fruit-icon { animation:none; }
+.fruit-board .fruit-moving { animation:fruit-shift 125ms ease-out both; }
+.fruit-fall .fruit-moving { animation-duration:160ms; }
+@keyframes fruit-shift { from { transform:translate(var(--fruit-x),var(--fruit-y)); } to { transform:translate(0,0); } }
+.receiving-liquid { transform-origin:bottom; animation:liquid-fill 310ms ease-out both; }
+@keyframes liquid-fill { 0%, 35% { scale:1 0; } 100% { scale:1 1; } }
+@media (prefers-reduced-motion:reduce) { .fruit-board .fruit-moving,.receiving-liquid {animation:none} }
