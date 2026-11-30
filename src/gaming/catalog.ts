@@ -1,6 +1,6 @@
 export const games = [
   { id: "word", title: "Word Kitchen", description: "Swipe to bake words", ready: true },
-  { id: "block", title: "Block Fill", description: "Fit pieces. Clear lines." },
+  { id: "block", title: "Block Fill", description: "Fit pieces. Clear lines.", ready: true },
   { id: "sort", title: "Colour Sort", description: "Pour and sort" },
   { id: "tiles", title: "2048", description: "Slide and merge" },
   { id: "fruit", title: "Fruit Match", description: "Make juicy combos" },

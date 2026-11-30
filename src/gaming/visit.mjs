@@ -44,3 +44,27 @@ export function finishRound(visit, { native, competitive, now = Date.now(), mult
     lastAward: now,
   };
 }
+
+export function tableScores(visit) {
+  return { word: visit.points, ...visit.otherPoints };
+}
+
+export function tableTotal(visit) {
+  return Object.values(tableScores(visit)).reduce((sum, points) => sum + points, 0);
+}
+
+export function startNewVisit(visit) {
+  return { ...newVisit(), points: visit.points, otherPoints: visit.otherPoints };
+}
+
+export function saveGame(visit, id, value, award, now = Date.now()) {
+  const next = { ...visit, games: { ...visit.games, [id]: value } };
+  const gate = visit.awards?.[id] ?? { rounds: 0, last: null };
+  const points = Math.max(0, Math.min(100, Math.floor(award || 0)));
+  if (!points || gate.rounds >= 10 || (gate.last !== null && now - gate.last < 20_000)) return next;
+  return {
+    ...next,
+    awards: { ...visit.awards, [id]: { rounds: gate.rounds + 1, last: now } },
+    otherPoints: { ...visit.otherPoints, [id]: (visit.otherPoints?.[id] ?? 0) + points },
+  };
+}

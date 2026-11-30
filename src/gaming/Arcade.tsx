@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Crown, Gamepad2, Medal, RotateCcw, Trophy, Volume2, VolumeX } from "lucide-react";
 import { games } from "./catalog";
-import { newVisit, readVisit, visitKey } from "./visit.mjs";
+import { readVisit, saveGame, startNewVisit, tableScores, tableTotal, visitKey } from "./visit.mjs";
 import "./arcade.css";
 
 const WordKitchen = lazy(() => import("./WordKitchen"));
+
+const playable = { block: lazy(() => import("./BlockFill")) };
 
 const tables = [
   { name: "Table 07", points: [380, 660, 490, 510, 440, 355] },
@@ -15,7 +17,7 @@ const tables = [
 ];
 
 export default function Arcade() {
-  const [view, setView] = useState<"hub" | "ranks" | "word">("hub");
+  const [view, setView] = useState<"hub" | "ranks" | "word" | keyof typeof playable>("hub");
   const [board, setBoard] = useState("all");
   const [sound, setSound] = useState(false);
   const [visit, setVisit] = useState(readVisit);
@@ -39,13 +41,22 @@ export default function Arcade() {
     );
   }
 
+  if (view in playable) {
+    const id = view as keyof typeof playable;
+    const Game = playable[id];
+    return <Suspense fallback={<p className="loading">Opening game…</p>}>
+      <Game value={visit.games?.[id]} save={(value, award) => setVisit(previous => saveGame(previous, id, value, award))}
+        onExit={() => navigate("hub")} sound={sound} onSound={() => setSound(value => !value)} />
+    </Suspense>;
+  }
+
   const gameIndex = games.findIndex((game) => game.id === board);
   const ranks = [
     ...tables.map((table) => ({
       name: table.name,
       score: gameIndex < 0 ? table.points.reduce((sum, points) => sum + points, 0) : table.points[gameIndex],
     })),
-    { name: "Table 04", score: gameIndex <= 0 ? visit.points : 0, own: true },
+    { name: "Table 04", score: gameIndex < 0 ? tableTotal(visit) : (tableScores(visit)[board] ?? 0), own: true },
   ].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 
   return (
@@ -70,7 +81,7 @@ export default function Arcade() {
           </section>
           <button className="points-card" onClick={() => navigate("ranks")}>
             <span className="points-icon"><Medal size={22} /></span>
-            <span><small>Your table points</small><strong>{visit.points.toLocaleString()}</strong></span>
+            <span><small>Your table points</small><strong>{tableTotal(visit).toLocaleString()}</strong></span>
             <span className="ranks-link">View ranks <ArrowRight size={16} /></span>
           </button>
           <section className="collection" aria-labelledby="collection-title">
@@ -82,8 +93,8 @@ export default function Arcade() {
                   <div className="game-card-body">
                     <h3>{game.title}</h3>
                     <p>{game.description}</p>
-                    {game.ready ? <button onClick={() => navigate("word")}>
-                      {visit.word.found.length || visit.word.index ? "Continue" : "Play"}
+                    {game.ready ? <button onClick={() => navigate(game.id as "word" | keyof typeof playable)}>
+                      {(game.id === "word" ? visit.word.found.length || visit.word.index : visit.games?.[game.id]) ? "Continue" : "Play"}
                       <ArrowRight size={15} />
                     </button> : <span className="coming">Coming soon</span>}
                   </div>
@@ -120,7 +131,7 @@ export default function Arcade() {
         <Gamepad2 aria-hidden="true" />
         <h2>Start a new visit?</h2>
         <p>Start fresh puzzles and reset your personal scores. Your table keeps its points.</p>
-        <button className="primary-button" onClick={() => { setVisit((previous) => ({ ...newVisit(), points: previous.points })); reset.current?.close(); }}>Start new visit</button>
+        <button className="primary-button" onClick={() => { setVisit(startNewVisit); reset.current?.close(); }}>Start new visit</button>
         <button className="dialog-cancel" onClick={() => reset.current?.close()}>Keep playing</button>
       </dialog>
     </main>
