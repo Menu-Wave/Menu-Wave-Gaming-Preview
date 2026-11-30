@@ -6,7 +6,7 @@ import "./arcade.css";
 
 const WordKitchen = lazy(() => import("./WordKitchen"));
 
-const playable = { four: lazy(() => import("./FourInRow")), sort: lazy(() => import("./ColourSort")), tiles: lazy(() => import("./Game2048")), block: lazy(() => import("./BlockFill")) };
+const playable = { fruit: lazy(() => import("./FruitMatch")), four: lazy(() => import("./FourInRow")), sort: lazy(() => import("./ColourSort")), tiles: lazy(() => import("./Game2048")), block: lazy(() => import("./BlockFill")) };
 
 const tables = [
   { name: "Table 07", points: [380, 660, 490, 510, 440, 355] },

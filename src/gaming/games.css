@@ -55,3 +55,22 @@
 .drop-0 {--drop:-120%}.drop-1 {--drop:-230%}.drop-2 {--drop:-345%}.drop-3 {--drop:-460%}.drop-4 {--drop:-575%}.drop-5 {--drop:-690%}
 @keyframes disc-fall { from {transform:translateY(var(--drop))} to {transform:translateY(0)} }
 @media (prefers-reduced-motion:reduce) { .disc-drop {animation:none} }
+
+.theme-fruit { --surface:#b83354; --accent:#ffe584; --ink:#4a1739; background:radial-gradient(ellipse at 50% 10%,#a83259,#431936 95%); }
+.fruit-board { width:min(100%,445px); display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; margin:auto; padding:5px; border-radius:13px; overflow:hidden; background:#612741; box-shadow:0 5px #311229; }
+.fruit-slot { display:grid; place-items:center; position:relative; aspect-ratio:1; width:100%; min-width:0; border:0; border-radius:6px; background:#ffe2cf; padding:0; touch-action:none; }
+.fruit-slot:nth-child(even) {background:#f7ccd5}
+.fruit-icon { display:block; width:86%; aspect-ratio:1; background-image:url('/fruit-icons.svg'); background-repeat:no-repeat; background-size:600% 100%; }
+.fruit-0 {background-position:0 0}.fruit-1 {background-position:20% 0}.fruit-2 {background-position:40% 0}.fruit-3 {background-position:60% 0}.fruit-4 {background-position:80% 0}.fruit-5 {background-position:100% 0}
+.fruit-selected { outline:3px solid #b93771; outline-offset:-3px; }
+.fruit-power { position:absolute; bottom:1px; right:2px; font-size:12px; line-height:1; background:#6d215c; color:#fff1ad; border-radius:4px; padding:2px; }
+.fruit-goals { display:flex; justify-content:center; gap:6px; margin:5px 0 11px; }
+.fruit-goals span { display:flex; gap:3px; align-items:center; background:#ffffff25; border-radius:8px; padding:2px 6px; font-size:12px; }
+.fruit-goals i {width:23px}
+.fruit-clearing .fruit-icon { animation:fruit-pop 160ms both; }
+.fruit-fall .fruit-icon { animation:fruit-fall 160ms both; }
+.fruit-invalid { animation:fruit-nudge 150ms both; }
+@keyframes fruit-pop {to{scale:.25;opacity:.2}}
+@keyframes fruit-fall {from{translate:0 -38%;opacity:.55}to{translate:0 0;opacity:1}}
+@keyframes fruit-nudge {35%{translate:3px 0}70%{translate:-3px 0}}
+@media (prefers-reduced-motion:reduce) {.fruit-clearing .fruit-icon,.fruit-fall .fruit-icon,.fruit-invalid {animation:none}}
