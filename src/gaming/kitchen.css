@@ -91,3 +91,7 @@
   .tray-area { gap: 5px; }
   .tray-message { min-height: 27px; }
 }
+
+.puzzle-dense { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 5px; }
+.puzzle-dense .word-row { gap: 2px; align-items: center; }
+.puzzle-dense .word-row span { width: min(5.6vw, 25px); height: clamp(18px, 3.2vh, 27px); border-radius: 4px; font-size: clamp(12px, 3.8vw, 17px); }

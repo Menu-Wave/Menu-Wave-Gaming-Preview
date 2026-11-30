@@ -1,4 +1,4 @@
-export const visitKey = "menu-wave-arcade-visit-v2";
+export const visitKey = "menu-wave-arcade-visit-v3";
 export const firstLevel = () => ({
   index: 0,
   found: [],
@@ -21,6 +21,8 @@ export function readVisit() {
   try {
     const raw = sessionStorage.getItem(visitKey);
     if (raw) return JSON.parse(raw);
+    const previous = JSON.parse(sessionStorage.getItem("menu-wave-arcade-visit-v2") ?? "null");
+    if (previous) return { ...newVisit(), points: Number(previous.points) || 0 };
   } catch {
     // The arcade can still run in memory when storage is unavailable.
   }

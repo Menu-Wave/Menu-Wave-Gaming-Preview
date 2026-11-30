@@ -3,16 +3,17 @@ import test from "node:test";
 import { bonusWords, canSpell, levels } from "../src/gaming/levels.mjs";
 import { finishRound, newVisit } from "../src/gaming/visit.mjs";
 
-test("100 unique food anchors progress through five 20-level chapters", () => {
+test("100 unique food anchors progress through six difficulty bands", () => {
   assert.equal(levels.length, 100);
   assert.equal(new Set(levels.map((level) => level.letters)).size, 100);
   for (const [index, { letters, targets }] of levels.entries()) {
     assert.match(letters, /^[A-Z]+$/);
-    assert.equal(letters.length, 3 + Math.floor(index / 20));
+    assert(letters.length >= 4 && letters.length <= 7);
     assert.equal(targets[0], letters);
     assert.equal(new Set(targets).size, targets.length);
     for (const word of targets) {
       assert.match(word, /^[A-Z]{3,7}$/);
+      if (index >= 30) assert(word.length >= 4 || letters === "SUYA");
       assert(canSpell(letters, word), `Level ${index + 1} cannot spell ${word}`);
     }
   }

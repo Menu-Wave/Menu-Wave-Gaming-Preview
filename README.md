@@ -1,6 +1,6 @@
 # Menu-Wave Gaming Preview
 
-A synthetic table arcade. The hub shows the six-game collection and seven demo leaderboards. Word Kitchen is playable, with 100 levels across five chapters. The other five games are shown as coming soon.
+A synthetic table arcade. The hub shows the six-game collection and seven demo leaderboards. Word Kitchen is playable, with 100 levels across six difficulty bands. The other five games are shown as coming soon.
 
 Swipe through letters or tap them in order and check the word. The puzzle slots show the required word lengths. Bonus words can replenish hints. Each hint reveals one letter and reduces the provisional table award for that recipe.
 

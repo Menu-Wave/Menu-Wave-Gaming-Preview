@@ -182,7 +182,7 @@ export default function WordKitchen({ visit, setVisit, onExit, sound, onSound }:
         <div className="recipe-label"><span /> THE RECIPE <span /></div>
         <h1 id={titleId}>Level {round.index + 1} <small>/ {levels.length}</small></h1>
         <p className="level-meta">{round.found.length} of {level.targets.length} words · {visit.nativeScore} kitchen score</p>
-        <div className="puzzle-slots" aria-label="Recipe words">
+        <div className={level.targets.length > 3 ? "puzzle-slots puzzle-dense" : "puzzle-slots"} aria-label="Recipe words">
           {level.targets.map((word) => {
             const found = round.found.includes(word);
             const revealed = round.revealed[word] ?? 0;
