@@ -1,57 +1,128 @@
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Crown, Gamepad2, Medal, RotateCcw, Trophy, Volume2, VolumeX } from "lucide-react";
 import { games } from "./catalog";
+import { newVisit, readVisit, visitKey } from "./visit.mjs";
 import "./arcade.css";
 
+const WordKitchen = lazy(() => import("./WordKitchen"));
+
+const tables = [
+  { name: "Table 07", points: [380, 660, 490, 510, 440, 355] },
+  { name: "Table 12", points: [525, 310, 410, 290, 570, 340] },
+  { name: "Table 02", points: [220, 375, 250, 480, 245, 325] },
+  { name: "Table 09", points: [160, 265, 280, 185, 320, 235] },
+  { name: "Table 05", points: [75, 135, 105, 115, 120, 90] },
+];
+
 export default function Arcade() {
-  const [selected, setSelected] = useState<number | null>(null);
-  const [scores, setScores] = useState<Record<number, number>>({});
-  const entry = selected === null ? null : games[selected];
-  const total = Object.values(scores).reduce((sum, score) => sum + score, 0);
+  const [view, setView] = useState<"hub" | "ranks" | "word">("hub");
+  const [board, setBoard] = useState("all");
+  const [sound, setSound] = useState(false);
+  const [visit, setVisit] = useState(readVisit);
+  const reset = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    try { sessionStorage.setItem(visitKey, JSON.stringify(visit)); } catch { /* Optional storage. */ }
+  }, [visit]);
+
+  function navigate(next: typeof view) {
+    setView(next);
+    window.scrollTo(0, 0);
+  }
+
+  if (view === "word") {
+    return (
+      <Suspense fallback={<p className="loading">Opening the kitchen…</p>}>
+        <WordKitchen visit={visit} setVisit={setVisit} onExit={() => navigate("hub")}
+          sound={sound} onSound={() => setSound((value) => !value)} />
+      </Suspense>
+    );
+  }
+
+  const gameIndex = games.findIndex((game) => game.id === board);
+  const ranks = [
+    ...tables.map((table) => ({
+      name: table.name,
+      score: gameIndex < 0 ? table.points.reduce((sum, points) => sum + points, 0) : table.points[gameIndex],
+    })),
+    { name: "Table 04", score: gameIndex <= 0 ? visit.points : 0, own: true },
+  ].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 
   return (
-    <main className="arcade">
-      <header className="arcade-header">
-        <div>
-          <p>Menu-Wave · Table 04</p>
-          <h1>Table games</h1>
+    <main className="arcade-shell">
+      <header className="hub-header">
+        <div className="brand"><img src="/menu-wave-logo.webp" alt="" width="44" height="44" />
+          <span>Menu-Wave <small>TABLE ARCADE</small></span>
         </div>
-        <strong>{total} demo points</strong>
+        <button className="icon-button" onClick={() => setSound(!sound)} aria-label={sound ? "Mute sound" : "Enable sound"}>
+          {sound ? <Volume2 /> : <VolumeX />}
+        </button>
       </header>
-      <p className="arcade-note">
-        Local preview with synthetic data. Games here never contact the ordering service.
-      </p>
-      {entry && selected !== null ? (
-        <section className="arcade-panel">
-          <button className="arcade-back" onClick={() => setSelected(null)}>
-            ← All games
+      {view === "hub" ? (
+        <>
+          <section className="hub-hero">
+            <div className="hero-copy">
+              <span className="table-id"><span /> TABLE 04</span>
+              <h1>Play at<br />the table.</h1>
+              <p>Pick a game to earn table points.</p>
+            </div>
+            <Trophy className="hero-trophy" aria-hidden="true" />
+          </section>
+          <button className="points-card" onClick={() => navigate("ranks")}>
+            <span className="points-icon"><Medal size={22} /></span>
+            <span><small>Your table points</small><strong>{visit.points.toLocaleString()}</strong></span>
+            <span className="ranks-link">View ranks <ArrowRight size={16} /></span>
           </button>
-          <h2>{entry.title}</h2>
-          <entry.Game
-            key={selected}
-            onFinish={(score) =>
-              setScores((previous) => ({
-                ...previous,
-                [selected]: Math.max(previous[selected] ?? 0, score),
-              }))
-            }
-          />
-        </section>
-      ) : games.length === 0 ? (
-        <p>Games are being prepared.</p>
+          <section className="collection" aria-labelledby="collection-title">
+            <h2 id="collection-title">Game collection</h2>
+            <div className="game-grid">
+              {games.map((game) => (
+                <article className={`game-card game-${game.id}`} key={game.id}>
+                  <div className={`game-art art-${game.id}`} aria-hidden="true" />
+                  <div className="game-card-body">
+                    <h3>{game.title}</h3>
+                    <p>{game.description}</p>
+                    {game.ready ? <button onClick={() => navigate("word")}>
+                      {visit.word.found.length || visit.word.index ? "Continue" : "Play"}
+                      <ArrowRight size={15} />
+                    </button> : <span className="coming">Coming soon</span>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+          <footer><span>Synthetic preview</span>
+            <button onClick={() => reset.current?.showModal()}><RotateCcw size={14} /> New visit</button>
+          </footer>
+        </>
       ) : (
-        <div className="arcade-cards">
-          {games.map(({ title, icon: Icon, description }, index) => (
-            <button className="arcade-card" key={title} onClick={() => setSelected(index)}>
-              <Icon aria-hidden="true" size={24} />
-              <span>
-                <b>{title}</b>
-                <small>{description}</small>
-              </span>
-              {scores[index] !== undefined && <strong>{scores[index]}</strong>}
-            </button>
-          ))}
-        </div>
+        <section className="rank-screen">
+          <button className="back-link" onClick={() => navigate("hub")}><ArrowLeft size={18} /> Games</button>
+          <h1>Table ranks</h1>
+          <p>All-time points · synthetic tables</p>
+          <div className="rank-tabs" aria-label="Leaderboard">
+            {[{ id: "all", title: "Overall" }, ...games].map((game) => (
+              <button key={game.id} aria-pressed={board === game.id} onClick={() => setBoard(game.id)}>{game.title}</button>
+            ))}
+          </div>
+          <ol className="ranks">
+            {ranks.map((row, index) => (
+              <li key={row.name} className={row.own ? "own-rank" : undefined}>
+                <span>{index === 0 ? <Crown size={19} /> : index + 1}</span>
+                <strong>{row.name}{row.own && <small> Your table</small>}</strong>
+                <b>{row.score.toLocaleString()}</b>
+              </li>
+            ))}
+          </ol>
+        </section>
       )}
+      <dialog ref={reset} className="arcade-dialog">
+        <Gamepad2 aria-hidden="true" />
+        <h2>Start a new visit?</h2>
+        <p>Start fresh puzzles and reset your personal scores. Your table keeps its points.</p>
+        <button className="primary-button" onClick={() => { setVisit((previous) => ({ ...newVisit(), points: previous.points })); reset.current?.close(); }}>Start new visit</button>
+        <button className="dialog-cancel" onClick={() => reset.current?.close()}>Keep playing</button>
+      </dialog>
     </main>
   );
 }
