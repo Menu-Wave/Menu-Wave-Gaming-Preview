@@ -34,3 +34,12 @@
 .number-tile { display:grid; place-items:center; aspect-ratio:1; border-radius:7px; background:#ad8963; font-size:clamp(26px,9vw,46px); font-weight:950; color:#35291d; }
 .number-2 {background:#f3dfbf}.number-4 {background:#f3d193}.number-8 {background:#f3ad62}.number-16 {background:#ff974e}.number-32 {background:#f67e49}.number-64 {background:#ef6747}.number-128 {background:#f8cb5c}.number-256 {background:#f7c044}.number-512 {background:#f6b32f}.number-1024 {background:#ffa72e}.number-2048 {background:#ffe072}
 .number-small {font-size:clamp(17px,6.5vw,34px)}
+
+.theme-sort { --surface:#492874; --accent:#f6bdff; --ink:#3f164e; }
+.sort-board { position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px 5px; max-width:420px; margin:auto; padding:6px 0; }
+.bottle { min-width:44px; width:min(100%,65px); display:flex; align-items:center; flex-direction:column; justify-self:center; border:0; background:none; padding:5px; color:white; transform-origin:center bottom; }
+.bottle[aria-pressed=true] { translate:0 -6px; filter:drop-shadow(0 0 5px #f1d7ff); }
+.bottle-neck { width:43%; height:11px; border:2px solid #e9d7ffad; border-bottom:0; border-radius:4px 4px 0 0; }
+.bottle-glass { width:100%; height:83px; padding:3px; display:flex; flex-direction:column-reverse; overflow:hidden; border:2px solid #e9d7ffba; border-radius:9px 9px 12px 12px; background:linear-gradient(90deg,#fff2,transparent 40%,#fff3 85%,#fff1); }
+.liquid { height:25%; display:grid; place-items:center; font-size:9px; color:#241435; background:var(--liquid); box-shadow:inset 4px 0 #fff3,inset -4px 0 #0002; }
+.liquid-0 {--liquid:#ff777b}.liquid-1 {--liquid:#ffdf55}.liquid-2 {--liquid:#62e7e1}.liquid-3 {--liquid:#a7e362}.liquid-4 {--liquid:#b996ff}.liquid-5 {--liquid:#ffaf78}.liquid-6 {--liquid:#fd98de}.liquid-7 {--liquid:#87a9ff}
