@@ -28,3 +28,9 @@
 .piece-cell { width:clamp(13px,4vw,20px); aspect-ratio:1; border-radius:3px; }
 .piece-empty { visibility:hidden; }
 .block-drag { position:fixed; pointer-events:none; z-index:3; opacity:.86; }
+
+.theme-tiles { --surface:#644023; --accent:#ffd582; --ink:#4c2919; background:radial-gradient(ellipse at 50% 20%,#97643a,#3e2319 95%); }
+.number-board { width:min(100%,440px); margin:auto; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:7px; background:#886847; border-radius:13px; box-shadow:0 5px #422615; overflow:hidden; }
+.number-tile { display:grid; place-items:center; aspect-ratio:1; border-radius:7px; background:#ad8963; font-size:clamp(26px,9vw,46px); font-weight:950; color:#35291d; }
+.number-2 {background:#f3dfbf}.number-4 {background:#f3d193}.number-8 {background:#f3ad62}.number-16 {background:#ff974e}.number-32 {background:#f67e49}.number-64 {background:#ef6747}.number-128 {background:#f8cb5c}.number-256 {background:#f7c044}.number-512 {background:#f6b32f}.number-1024 {background:#ffa72e}.number-2048 {background:#ffe072}
+.number-small {font-size:clamp(17px,6.5vw,34px)}
