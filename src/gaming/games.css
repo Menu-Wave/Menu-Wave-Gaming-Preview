@@ -43,3 +43,15 @@
 .bottle-glass { width:100%; height:83px; padding:3px; display:flex; flex-direction:column-reverse; overflow:hidden; border:2px solid #e9d7ffba; border-radius:9px 9px 12px 12px; background:linear-gradient(90deg,#fff2,transparent 40%,#fff3 85%,#fff1); }
 .liquid { height:25%; display:grid; place-items:center; font-size:9px; color:#241435; background:var(--liquid); box-shadow:inset 4px 0 #fff3,inset -4px 0 #0002; }
 .liquid-0 {--liquid:#ff777b}.liquid-1 {--liquid:#ffdf55}.liquid-2 {--liquid:#62e7e1}.liquid-3 {--liquid:#a7e362}.liquid-4 {--liquid:#b996ff}.liquid-5 {--liquid:#ffaf78}.liquid-6 {--liquid:#fd98de}.liquid-7 {--liquid:#87a9ff}
+
+.theme-four { --surface:#1856ab; --accent:#ffd46a; --ink:#16345c; background:radial-gradient(ellipse at top,#265c9f,#13274e 95%); }
+.disc-board { width:min(100%,445px); display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; padding:6px; margin:auto; background:linear-gradient(#1181dc,#1058a9); border-radius:13px; box-shadow:0 6px #082c63; overflow:hidden; }
+.disc-column { display:grid; gap:4px; min-width:0; border:0; padding:0; background:transparent; }
+.disc-hole { display:grid; place-items:center; aspect-ratio:1; border-radius:50%; background:#11395f; box-shadow:inset 0 2px 4px #00162e; }
+.disc { display:block; width:94%; aspect-ratio:1; border-radius:50%; box-shadow:inset 0 2px #fff6,inset 0 -3px #0004; }
+.disc-1 { background:radial-gradient(circle at 35% 25%,#ff8374,#df302e 63%); }.disc-2 { background:radial-gradient(circle at 35% 25%,#fff68c,#f4bd1d 63%); }
+.disc-win { outline:2px solid white; outline-offset:1px; }
+.disc-drop { animation:disc-fall 240ms cubic-bezier(.4,0,.8,1) both; }
+.drop-0 {--drop:-120%}.drop-1 {--drop:-230%}.drop-2 {--drop:-345%}.drop-3 {--drop:-460%}.drop-4 {--drop:-575%}.drop-5 {--drop:-690%}
+@keyframes disc-fall { from {transform:translateY(var(--drop))} to {transform:translateY(0)} }
+@media (prefers-reduced-motion:reduce) { .disc-drop {animation:none} }

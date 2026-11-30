@@ -11,9 +11,9 @@ export type GameProps = {
   onSound: () => void;
 };
 
-export function GameFrame({ theme, title, children, onExit, sound, onSound, restart, cancel }: {
+export function GameFrame({ theme, title, children, onExit, sound, onSound, restart, cancel, onPause }: {
   theme: string; title: string; children: ReactNode; onExit: () => void;
-  sound: boolean; onSound: () => void; restart: () => void; cancel?: () => void;
+  sound: boolean; onSound: () => void; restart: () => void; cancel?: () => void; onPause?: (paused: boolean) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [confirm, setConfirm] = useState(false);
@@ -23,12 +23,13 @@ export function GameFrame({ theme, title, children, onExit, sound, onSound, rest
       <h1>{title}</h1>
       <button className="casual-icon" aria-label="Pause game" onClick={() => {
         cancel?.();
+        onPause?.(true);
         setConfirm(false);
         dialog.current?.showModal();
       }}><Pause fill="currentColor" /></button>
     </header>
     {children}
-    <dialog className="arcade-dialog" ref={dialog}>
+    <dialog className="arcade-dialog" ref={dialog} onClose={() => onPause?.(false)}>
       <h2>{confirm ? "Restart game?" : "Game paused"}</h2>
       <button className="primary-button" onClick={() => {
         if (confirm) restart();
